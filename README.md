@@ -1,10 +1,10 @@
 # User Management Dashboard
 
-A full-stack dashboard project for managing user records, featuring a React frontend and an Express/MySQL backend in the included source snapshot.
+A full-stack dashboard project for managing user records, featuring a React frontend and an Express/MySQL backend.
 
-> **Repository status:** The application source is currently bundled in [PROJECT_CODE_REFERENCE.txt](PROJECT_CODE_REFERENCE.txt), rather than checked in as a complete runnable file tree. The root contains frontend configuration files, but the `src/` and `backend/` directories must be restored before the application can be run.
+> **Repository status:** The application source has been restored into `src/`, `backend/` and `public/` from the original [source reference](PROJECT_CODE_REFERENCE.txt). A local MySQL database and private environment configuration are required.
 
-## Features shown in the source snapshot
+## Features
 
 - Account registration and login using hashed passwords and JWT-based authentication.
 - Protected dashboard routes.
@@ -45,18 +45,34 @@ flowchart LR
 
 The user-management endpoints require a valid JWT in the source implementation.
 
-## Running locally — prerequisites and restoration
+## Running locally
 
-1. Restore the source files from `PROJECT_CODE_REFERENCE.txt` into their original paths. Restore or replace the omitted image asset referenced by the source.
-2. Install frontend dependencies with `npm install` from the repository root, then backend dependencies with `npm install` in `backend/`.
-3. Set up a local MySQL database with the `users` and `auth_users` tables described in the source reference. The included older SQL schema does not match the current authentication implementation.
-4. Create a local backend configuration file using the environment variable names documented in the reference. Use your own database credentials and a private JWT secret.
-5. Start the backend with `node server.js` from `backend/`, and the frontend with `npm run dev` from the root.
+**Prerequisites:** Node.js (compatible with the installed Vite version), npm, and MySQL.
 
-The current checkout is not runnable without these restoration steps. No live demo or successful build is claimed.
+1. Clone the project and install dependencies:
 
-## Next improvements
+   ```bash
+   git clone https://github.com/yash-raghu/react-user-management-system-.git
+   cd react-user-management-system-
+   npm ci
+   cd backend
+   npm install
+   ```
 
-- Check in the complete source tree and required assets.
-- Provide a current database migration and an environment example with placeholders.
-- Add automated tests and verify an end-to-end local build.
+2. Create a dedicated local MySQL database using `backend/schema.sql`. The legacy `backend/database.sql` is preserved for reference but is not used by the current authentication implementation.
+3. Copy `backend/.env.example` to `backend/.env` and enter your own local database credentials and a long random JWT secret. Never commit the `.env` file.
+4. Start the backend from `backend/` with `npm start`.
+5. In another terminal, run `npm run dev` in the root and open the local URL printed by Vite.
+
+## Repository layout
+
+```text
+├── backend/    # Express API, MySQL schema, environment example
+├── src/        # React pages, components, styles and API client
+├── public/     # Static assets
+└── PROJECT_CODE_REFERENCE.txt  # Original source snapshot
+```
+
+## Project status
+
+The source is restored and setup documentation is included. A full end-to-end test with a configured database has not yet been completed. Treat the application as a development portfolio project rather than a production-ready deployment.

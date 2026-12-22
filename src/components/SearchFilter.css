@@ -1,0 +1,16 @@
+.controls {
+  max-width: 1150px;
+  margin: 0 auto 14px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #e7eaf0;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 850px) { .controls { grid-template-columns: 1fr; } }
+@media (max-width: 500px) { .controls { padding: 18px; } }
+

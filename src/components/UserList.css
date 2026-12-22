@@ -1,0 +1,10 @@
+.user-list {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 850px) { .user-list { grid-template-columns: 1fr; } }
+

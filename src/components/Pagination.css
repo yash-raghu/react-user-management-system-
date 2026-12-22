@@ -1,0 +1,17 @@
+.pagination {
+  max-width: 1150px;
+  margin: 30px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.pagination span {
+  min-width: 120px;
+  text-align: center;
+  color: #475467;
+  font-size: 14px;
+  font-weight: 600;
+}
+
